@@ -16,6 +16,7 @@ import sys
 
 from agent_platform import model
 from agent_platform.errors import SourceUnavailable
+from agent_platform.health import metrics
 from client import clock, connection, env
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -273,6 +274,7 @@ def run_day(out_dir, config_path=None, requests=None, proposals=None):
     with open(config_path, encoding="utf-8") as handle:
         config = json.load(handle)
     os.makedirs(out_dir, exist_ok=True)
+    metrics.reset()
     clock.reset()
     log = open_log(out_dir, config.get("log_level", "INFO"))
     tools = build_tools(config, log)
@@ -282,6 +284,7 @@ def run_day(out_dir, config_path=None, requests=None, proposals=None):
         requests = connection.post("/requests")["requests"]
     for request in requests:
         clock.set_at_least(request["at"])
+        metrics.begin_request(request["request_id"])
         log.info("%s request from %s: %s", request["request_id"], request["requester"], request["text"])
         work, down = None, []
         try:
@@ -303,6 +306,7 @@ def run_day(out_dir, config_path=None, requests=None, proposals=None):
         log.info("%s done status=%s records=%s", result["request_id"], result["status"], ",".join(result["record_ids"]))
         day.append({"request": request, "result": result, "unavailable": sorted(set(work.down)) if work else down,
                     "denied": work.denied if work else 0, "seconds": clock.now() - env.seconds(request["at"])})
+        metrics.end_request()
     with open(os.path.join(out_dir, "results.jsonl"), "w", encoding="utf-8") as handle:
         for entry in day:
             handle.write(json.dumps(entry["result"], sort_keys=True) + "\n")

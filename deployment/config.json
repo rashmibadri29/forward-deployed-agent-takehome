@@ -168,7 +168,7 @@
     }
   ],
   "log_level": "DEBUG",
-  "after_run": null,
+  "after_run": "deployment.health:write_health",
   "crm": {
     "page_size": 5
   }

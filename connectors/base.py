@@ -1,6 +1,7 @@
 """Shared by the connectors: one way to send a call to a client system."""
 from client import clock
 from agent_platform.errors import SourceUnavailable
+from agent_platform.health import metrics
 
 
 def call_api(source, name, send, retry, log, renew=None):
@@ -25,6 +26,8 @@ def call_api(source, name, send, retry, log, renew=None):
             response = send()
         except Exception as error:
             raise SourceUnavailable(source, "client call failed") from error
+        if isinstance(response, dict) and isinstance(response.get("status"), int):
+            metrics.record(source, response["status"], retry=attempt > 1)
         if not isinstance(response, dict) or not isinstance(response.get("status"), int):
             raise SourceUnavailable(source, "malformed response")
         status = response["status"]
