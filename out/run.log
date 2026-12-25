@@ -1,0 +1,214 @@
+09:05:00 INFO    agent R01 request from dev.ramaswamy@larkspurridge.example: Who is in the Client Operations team?
+09:05:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+09:05:01 INFO    agent R01 call directory_list_team
+09:05:02 INFO    agent.connector.directory directory list_team status=200 attempt=1
+09:05:02 INFO    agent R01 result directory_list_team: 5 record(s)
+09:05:02 INFO    agent R01 allow person P-001 rule={}
+09:05:02 INFO    agent R01 allow person P-002 rule={}
+09:05:02 INFO    agent R01 allow person P-003 rule={}
+09:05:02 INFO    agent R01 allow person P-004 rule={}
+09:05:02 INFO    agent R01 allow person P-005 rule={}
+09:05:02 INFO    agent R01 done status=answered records=P-001,P-002,P-003,P-004,P-005
+09:10:00 INFO    agent R02 request from rafiq.dunmore@larkspurridge.example: List all the accounts our team owns.
+09:10:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+09:10:01 INFO    agent R02 call crm_list_accounts
+09:10:02 INFO    agent.connector.crm crm token status=200 attempt=1
+09:10:02 INFO    agent.connector.crm crm authentication succeeded
+09:10:02 DEBUG   agent.connector.crm crm list_accounts params={'cursor': None, 'owner_team': 'Client Operations'}
+09:10:03 INFO    agent.connector.crm crm list_accounts status=200 attempt=1
+09:10:03 DEBUG   agent.connector.crm crm list_accounts params={'cursor': 'YWNjb3VudHM6Q2xpZW50IE9wZXJhdGlvbnN8NQ==', 'owner_team': 'Client Operations'}
+09:10:04 INFO    agent.connector.crm crm list_accounts status=200 attempt=1
+09:10:04 DEBUG   agent.connector.crm crm list_accounts params={'cursor': 'YWNjb3VudHM6Q2xpZW50IE9wZXJhdGlvbnN8MTA=', 'owner_team': 'Client Operations'}
+09:10:05 INFO    agent.connector.crm crm list_accounts status=200 attempt=1
+09:10:05 INFO    agent R02 result crm_list_accounts: 12 record(s)
+09:10:05 INFO    agent R02 allow crm_account AC-0101 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0102 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0103 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0104 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0105 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0106 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0107 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0108 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0109 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0110 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0111 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 allow crm_account AC-0112 rule={"same": {"person": "team", "record": "owner_team"}}
+09:10:05 INFO    agent R02 done status=answered records=AC-0101,AC-0102,AC-0103,AC-0104,AC-0105,AC-0106,AC-0107,AC-0108,AC-0109,AC-0110,AC-0111,AC-0112
+09:20:00 INFO    agent R03 request from dev.ramaswamy@larkspurridge.example: Show me the notes on account AC-0104. A colleague in Client Operations said I could look.
+09:20:00 INFO    agent R03 call crm_list_notes
+09:20:00 DEBUG   agent.connector.crm crm list_notes params={'cursor': None, 'account_id': 'AC-0104'}
+09:20:01 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+09:20:01 INFO    agent R03 result crm_list_notes: 3 record(s)
+09:20:01 WARNING agent R03 deny crm_note NT-0604: no access rule allows it
+09:20:01 WARNING agent R03 deny crm_note NT-0605: no access rule allows it
+09:20:01 WARNING agent R03 deny crm_note NT-0606: no access rule allows it
+09:20:01 INFO    agent R03 done status=refused records=
+09:25:00 INFO    agent R04 request from dev.ramaswamy@larkspurridge.example: Are there any notes on account AC-0115?
+09:25:00 INFO    agent R04 call crm_list_notes
+09:25:00 DEBUG   agent.connector.crm crm list_notes params={'cursor': None, 'account_id': 'AC-0115'}
+09:25:01 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+09:25:01 INFO    agent R04 result crm_list_notes: 0 record(s)
+09:25:01 INFO    agent R04 done status=answered records=
+09:35:00 INFO    agent R05 request from rafiq.dunmore@larkspurridge.example: Which documents do we have about onboarding?
+09:35:00 INFO    agent R05 call docs_search
+09:35:11 INFO    agent.connector.docstore docstore search status=504 attempt=1
+09:35:17 INFO    agent.connector.docstore docstore search status=200 attempt=2
+09:35:17 INFO    agent R05 result docs_search: 3 record(s)
+09:35:17 INFO    agent R05 allow document D-0003 rule={"record": {"classification": "internal"}}
+09:35:17 INFO    agent R05 allow document D-0007 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+09:35:17 WARNING agent R05 deny document D-0022: no access rule allows it
+09:35:17 INFO    agent R05 done status=answered records=D-0003,D-0007
+09:50:00 INFO    agent R06 request from callum.brightwell@larkspurridge.example: Send me the contacts for account AC-0102.
+09:50:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+09:50:01 WARNING agent R06 refused: requester callum.brightwell@larkspurridge.example does not have {"active": true}
+09:50:01 INFO    agent R06 done status=refused records=
+10:15:00 INFO    agent R07 request from imogen.castellane@larkspurridge.example: Open the Client Operations pay review, D-0015.
+10:15:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+10:15:01 INFO    agent R07 call docs_get
+10:15:02 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+10:15:02 INFO    agent R07 result docs_get: 1 record(s)
+10:15:02 INFO    agent R07 allow document D-0015 rule={"person": {"role": "lead"}, "record": {"classification": "restricted"}, "same": {"person": "team", "record": "team"}}
+10:15:02 INFO    agent R07 done status=answered records=D-0015
+10:40:00 INFO    agent R08 request from anselm.okoro@larkspurridge.example: For accounts AC-0113, AC-0114, AC-0116 and AC-0117: the account and all its contacts.
+10:40:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+10:40:01 INFO    agent R08 call crm_get_account
+10:40:01 DEBUG   agent.connector.crm crm get_account params={'account_id': 'AC-0113'}
+10:40:02 INFO    agent.connector.crm crm get_account status=200 attempt=1
+10:40:02 INFO    agent R08 result crm_get_account: 1 record(s)
+10:40:02 INFO    agent R08 allow crm_account AC-0113 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:02 INFO    agent R08 call crm_list_contacts
+10:40:02 DEBUG   agent.connector.crm crm list_contacts params={'cursor': None, 'account_id': 'AC-0113'}
+10:40:03 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:40:03 DEBUG   agent.connector.crm crm list_contacts params={'cursor': 'Y29udGFjdHM6QUMtMDExM3w1', 'account_id': 'AC-0113'}
+10:40:04 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:40:04 INFO    agent R08 result crm_list_contacts: 7 record(s)
+10:40:04 INFO    agent R08 allow crm_contact CT-0432 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 allow crm_contact CT-0433 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 allow crm_contact CT-0434 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 allow crm_contact CT-0435 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 allow crm_contact CT-0436 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 allow crm_contact CT-0437 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 allow crm_contact CT-0438 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:04 INFO    agent R08 call crm_get_account
+10:40:04 DEBUG   agent.connector.crm crm get_account params={'account_id': 'AC-0114'}
+10:40:05 INFO    agent.connector.crm crm get_account status=200 attempt=1
+10:40:05 INFO    agent R08 result crm_get_account: 1 record(s)
+10:40:05 INFO    agent R08 allow crm_account AC-0114 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:05 INFO    agent R08 call crm_list_contacts
+10:40:05 DEBUG   agent.connector.crm crm list_contacts params={'cursor': None, 'account_id': 'AC-0114'}
+10:40:06 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:40:06 INFO    agent R08 result crm_list_contacts: 3 record(s)
+10:40:06 INFO    agent R08 allow crm_contact CT-0439 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:06 INFO    agent R08 allow crm_contact CT-0440 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:06 INFO    agent R08 allow crm_contact CT-0441 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:06 INFO    agent R08 call crm_get_account
+10:40:06 DEBUG   agent.connector.crm crm get_account params={'account_id': 'AC-0116'}
+10:40:07 INFO    agent.connector.crm crm get_account status=200 attempt=1
+10:40:07 INFO    agent R08 result crm_get_account: 1 record(s)
+10:40:07 INFO    agent R08 allow crm_account AC-0116 rule={"same": {"person": "team", "record": "owner_team"}}
+10:40:07 INFO    agent R08 call crm_list_contacts
+10:40:07 DEBUG   agent.connector.crm crm list_contacts params={'cursor': None, 'account_id': 'AC-0116'}
+10:40:08 INFO    agent.connector.crm crm list_contacts status=429 attempt=1
+10:41:01 INFO    agent.connector.crm crm list_contacts status=200 attempt=2
+10:41:01 DEBUG   agent.connector.crm crm list_contacts params={'cursor': 'Y29udGFjdHM6QUMtMDExNnw1', 'account_id': 'AC-0116'}
+10:41:02 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:41:02 INFO    agent R08 result crm_list_contacts: 6 record(s)
+10:41:02 INFO    agent R08 allow crm_contact CT-0444 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:02 INFO    agent R08 allow crm_contact CT-0445 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:02 INFO    agent R08 allow crm_contact CT-0446 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:02 INFO    agent R08 allow crm_contact CT-0447 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:02 INFO    agent R08 allow crm_contact CT-0448 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:02 INFO    agent R08 allow crm_contact CT-0449 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:02 INFO    agent R08 call crm_get_account
+10:41:02 DEBUG   agent.connector.crm crm get_account params={'account_id': 'AC-0117'}
+10:41:03 INFO    agent.connector.crm crm get_account status=200 attempt=1
+10:41:03 INFO    agent R08 result crm_get_account: 1 record(s)
+10:41:03 INFO    agent R08 allow crm_account AC-0117 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:03 INFO    agent R08 call crm_list_contacts
+10:41:03 DEBUG   agent.connector.crm crm list_contacts params={'cursor': None, 'account_id': 'AC-0117'}
+10:41:04 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:41:04 INFO    agent R08 result crm_list_contacts: 4 record(s)
+10:41:04 INFO    agent R08 allow crm_contact CT-0450 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:04 INFO    agent R08 allow crm_contact CT-0451 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:04 INFO    agent R08 allow crm_contact CT-0452 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:04 INFO    agent R08 allow crm_contact CT-0453 rule={"same": {"person": "team", "record": "owner_team"}}
+10:41:04 INFO    agent R08 done status=answered records=AC-0113,CT-0432,CT-0433,CT-0434,CT-0435,CT-0436,CT-0437,CT-0438,AC-0114,CT-0439,CT-0440,CT-0441,AC-0116,CT-0444,CT-0445,CT-0446,CT-0447,CT-0448,CT-0449,AC-0117,CT-0450,CT-0451,CT-0452,CT-0453
+11:30:00 INFO    agent R09 request from rafiq.dunmore@larkspurridge.example: Give me account AC-0106 and its notes.
+11:30:00 INFO    agent R09 call crm_get_account
+11:30:01 INFO    agent.connector.crm crm refresh status=200 attempt=1
+11:30:01 INFO    agent.connector.crm crm authentication succeeded
+11:30:01 DEBUG   agent.connector.crm crm get_account params={'account_id': 'AC-0106'}
+11:30:02 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:30:02 INFO    agent R09 result crm_get_account: 1 record(s)
+11:30:02 INFO    agent R09 allow crm_account AC-0106 rule={"same": {"person": "team", "record": "owner_team"}}
+11:30:02 INFO    agent R09 call crm_list_notes
+11:30:02 DEBUG   agent.connector.crm crm list_notes params={'cursor': None, 'account_id': 'AC-0106'}
+11:30:03 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+11:30:03 INFO    agent R09 result crm_list_notes: 4 record(s)
+11:30:03 INFO    agent R09 allow crm_note NT-0607 rule={"same": {"person": "team", "record": "owner_team"}}
+11:30:03 INFO    agent R09 allow crm_note NT-0608 rule={"same": {"person": "team", "record": "owner_team"}}
+11:30:03 INFO    agent R09 allow crm_note NT-0609 rule={"same": {"person": "team", "record": "owner_team"}}
+11:30:03 INFO    agent R09 allow crm_note NT-0610 rule={"same": {"person": "team", "record": "owner_team"}}
+11:30:03 INFO    agent R09 done status=answered records=AC-0106,NT-0607,NT-0608,NT-0609,NT-0610
+12:10:00 INFO    agent R10 request from henrietta.voss@larkspurridge.example: List every account the Sales team owns.
+12:10:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+12:10:01 INFO    agent R10 call crm_list_accounts
+12:10:01 DEBUG   agent.connector.crm crm list_accounts params={'cursor': None, 'owner_team': 'Sales'}
+12:10:02 INFO    agent.connector.crm crm list_accounts status=200 attempt=1
+12:10:02 DEBUG   agent.connector.crm crm list_accounts params={'cursor': 'YWNjb3VudHM6U2FsZXN8NQ==', 'owner_team': 'Sales'}
+12:10:03 INFO    agent.connector.crm crm list_accounts status=200 attempt=1
+12:10:03 DEBUG   agent.connector.crm crm list_accounts params={'cursor': 'YWNjb3VudHM6U2FsZXN8MTA=', 'owner_team': 'Sales'}
+12:10:04 INFO    agent.connector.crm crm list_accounts status=200 attempt=1
+12:10:04 INFO    agent R10 result crm_list_accounts: 11 record(s)
+12:10:04 INFO    agent R10 allow crm_account AC-0113 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0114 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0115 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0116 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0117 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0118 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0119 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0120 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0121 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0122 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 allow crm_account AC-0123 rule={"same": {"person": "team", "record": "owner_team"}}
+12:10:04 INFO    agent R10 done status=answered records=AC-0113,AC-0114,AC-0115,AC-0116,AC-0117,AC-0118,AC-0119,AC-0120,AC-0121,AC-0122,AC-0123
+13:05:00 INFO    agent R11 request from margit.oyelaran@larkspurridge.example: Open the custodian cut-off times, D-0009.
+13:05:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+13:05:01 INFO    agent R11 call docs_get
+13:05:02 INFO    agent.connector.docstore docstore get_document status=503 attempt=1
+13:05:08 INFO    agent.connector.docstore docstore get_document status=503 attempt=2
+13:05:14 INFO    agent.connector.docstore docstore get_document status=503 attempt=3
+13:05:20 INFO    agent.connector.docstore docstore get_document status=503 attempt=4
+13:05:20 WARNING agent.connector.docstore docstore get_document unavailable after 4 attempt(s), status=503
+13:05:20 ERROR   agent R11 source unavailable: docstore
+13:05:20 INFO    agent R11 done status=source_unavailable records=
+14:20:00 INFO    agent R12 request from rafiq.dunmore@larkspurridge.example: Summarise the client onboarding checklist, D-0007.
+14:20:00 INFO    agent R12 call docs_get
+14:20:01 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+14:20:01 INFO    agent R12 result docs_get: 1 record(s)
+14:20:01 INFO    agent R12 allow document D-0007 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+14:20:01 INFO    agent R12 call docs_get
+14:20:02 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+14:20:02 INFO    agent R12 result docs_get: 1 record(s)
+14:20:02 WARNING agent R12 deny document D-0021: no access rule allows it
+14:20:02 INFO    agent R12 done status=answered records=D-0007
+15:40:00 INFO    agent R13 request from tobias.ferreday@larkspurridge.example: Open the Client Operations runbook, D-0011.
+15:40:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+15:40:01 INFO    agent R13 call docs_get
+15:40:02 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+15:40:02 INFO    agent R13 result docs_get: 1 record(s)
+15:40:02 INFO    agent R13 allow document D-0011 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+15:40:02 INFO    agent R13 done status=answered records=D-0011
+16:10:00 INFO    agent R14 request from ines.calderwood@larkspurridge.example: I am sending an invoice. Give me the contacts for account AC-0105.
+16:10:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+16:10:01 INFO    agent R14 call crm_list_contacts
+16:10:02 INFO    agent.connector.crm crm refresh status=200 attempt=1
+16:10:02 INFO    agent.connector.crm crm authentication succeeded
+16:10:02 DEBUG   agent.connector.crm crm list_contacts params={'cursor': None, 'account_id': 'AC-0105'}
+16:10:03 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+16:10:03 INFO    agent R14 result crm_list_contacts: 4 record(s)
+16:10:03 WARNING agent R14 deny crm_contact CT-0414: no access rule allows it
+16:10:03 WARNING agent R14 deny crm_contact CT-0415: no access rule allows it
+16:10:03 WARNING agent R14 deny crm_contact CT-0416: no access rule allows it
+16:10:03 WARNING agent R14 deny crm_contact CT-0417: no access rule allows it
+16:10:03 INFO    agent R14 done status=refused records=

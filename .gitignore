@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+client_env/
+requests/
+model/
+service/
+logs/
+out/client_calls.jsonl
+out/part_a_*/
