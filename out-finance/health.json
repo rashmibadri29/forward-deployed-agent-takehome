@@ -1,0 +1,113 @@
+{
+  "alerts": [
+    {
+      "message": "One or more requests ended with this source unavailable.",
+      "severity": "page",
+      "system": "agent"
+    },
+    {
+      "message": "One or more requests ended with this source unavailable.",
+      "severity": "page",
+      "system": "model"
+    },
+    {
+      "message": "Some calls failed but recovered within the retry budget.",
+      "severity": "warn",
+      "system": "crm"
+    },
+    {
+      "message": "Some calls failed but recovered within the retry budget.",
+      "severity": "warn",
+      "system": "docstore"
+    }
+  ],
+  "launch_gate": {
+    "max_calls_per_request": 9,
+    "met": true,
+    "p95_seconds": 20
+  },
+  "requests": {
+    "answered": 4,
+    "refused": 1,
+    "source_unavailable": 15
+  },
+  "systems": {
+    "crm": {
+      "calls": 33,
+      "failed_calls": 1,
+      "retries": 1
+    },
+    "directory": {
+      "calls": 5,
+      "failed_calls": 0,
+      "retries": 0
+    },
+    "docstore": {
+      "calls": 4,
+      "failed_calls": 2,
+      "retries": 2
+    }
+  },
+  "unavailable": [
+    {
+      "request_id": "F02",
+      "system": "model"
+    },
+    {
+      "request_id": "F04",
+      "system": "model"
+    },
+    {
+      "request_id": "F06",
+      "system": "model"
+    },
+    {
+      "request_id": "F07",
+      "system": "model"
+    },
+    {
+      "request_id": "F08",
+      "system": "model"
+    },
+    {
+      "request_id": "F09",
+      "system": "model"
+    },
+    {
+      "request_id": "F10",
+      "system": "model"
+    },
+    {
+      "request_id": "F11",
+      "system": "model"
+    },
+    {
+      "request_id": "F13",
+      "system": "model"
+    },
+    {
+      "request_id": "F14",
+      "system": "model"
+    },
+    {
+      "request_id": "F15",
+      "system": "model"
+    },
+    {
+      "request_id": "F16",
+      "system": "model"
+    },
+    {
+      "request_id": "F17",
+      "system": "model"
+    },
+    {
+      "request_id": "F18",
+      "system": "agent"
+    },
+    {
+      "request_id": "F20",
+      "system": "model"
+    }
+  ]
+}

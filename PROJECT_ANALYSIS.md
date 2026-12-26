@@ -86,30 +86,31 @@ Use this checklist in order. The README recommends finishing Parts A and B first
 
 ## Part C — Finance agent
 
-1. [ ] **Add the Finance agent configuration** at `deployment/finance_agent.json`.
-   - [ ] Include Finance-only active requester eligibility, required tool names/parameters/descriptions, and correct access policy: accounts and contacts allowed, notes denied, plus directory and document rules.
-   - [ ] **Test:** active Finance staff, non-Finance staff, departed Finance staff, account/contact access, note denial, and document classifications.
+1. [x] **Add the Finance agent configuration** at `deployment/finance_agent.json`.
+   - [x] Include Finance-only active requester eligibility, required tool names/parameters/descriptions, and correct access policy: accounts and contacts allowed, notes denied, plus directory and document rules.
+   - [x] **Tested:** active Finance and non-Finance requesters, Finance account/contact access, note denial, and document classifications. The sandbox has no departed Finance person, so inactive Finance eligibility was tested with a synthetic identity through the runtime predicate.
 
-2. [ ] **Add CRM account search** in `connectors/crm.py` and the Finance config.
-   - [ ] Implement paginated search using the client API and declare `crm_search_accounts` with the required `text` parameter.
-   - [ ] **Test:** case-insensitive matches, no matches, multiple pages, and transient/persistent source failures.
+2. [x] **Add CRM account search** in `connectors/crm.py` and the Finance config.
+   - [x] Implement paginated search using the client API and declare `crm_search_accounts` with the required `text` parameter.
+   - [x] **Tested:** case-insensitive matches, no matches, multiple pages, and transient/persistent CRM outages.
 
-3. [ ] **Harden `run_with_model()`** in `agent_platform/runtime.py`.
-   - [ ] Validate driver reply structure, tool calls, outcomes, fact fields, and types. A fact is allowed only if its record was shown to this requester in this request and its field/value exactly matches that record.
-   - [ ] Treat model exceptions, malformed replies, invalid facts, and turn exhaustion as `source_unavailable`, never `not_found`. Source failure must override partial answers. `refused` and `not_found` outcomes must not include facts.
-   - [ ] Map valid `found` to an answered result with verified facts; valid `not_found` to answered with empty facts only when all relevant source calls succeeded and no matching record/field was found; map valid `refused` to refused. Reject unknown outcomes and inconsistent outcome/fact combinations.
-   - [ ] If any needed source or model call fails, return `source_unavailable` even if earlier calls found partial data. Accept facts only when their record was shown in this request and the field/value exactly matches it.
-   - [ ] **Test:** valid found/not-found/refused; fabricated IDs/values/fields; facts from another request; malformed replies; invalid outcomes; unknown tools; bad arguments; driver exceptions; tool loops; max-turn exhaustion; and failure after an earlier successful tool call.
+3. [x] **Harden `run_with_model()`** in `agent_platform/runtime.py`.
+   - [x] Validate driver reply structure, tool calls, outcomes, fact fields, and types. A fact is allowed only if its record was shown to this requester in this request and its field/value exactly matches that record.
+   - [x] Treat model exceptions, malformed replies, invalid facts, and turn exhaustion as `source_unavailable`, never `not_found`. Source failure must override partial answers. `refused` and `not_found` outcomes must not include facts.
+   - [x] Map valid `found` to an answered result with verified facts; valid `not_found` to answered with empty facts only when all relevant source calls succeeded and no matching record/field was found; map valid `refused` to refused. Reject unknown outcomes and inconsistent outcome/fact combinations.
+   - [x] If any needed source or model call fails, return `source_unavailable` even if earlier calls found partial data. Accept facts only when their record was shown in this request and the field/value exactly matches it.
+   - [x] Require at least one successful data-source lookup before accepting a `not_found` answer; otherwise return `source_unavailable` so a model cannot silently skip retrieval and claim an empty result.
+   - [x] **Tested:** valid outcomes, fabricated IDs/fields/values, facts reused across requests, malformed replies, invalid outcomes, unknown tools, bad arguments, driver exceptions, turn exhaustion, source failure after partial data, and `not_found` both with and without a successful empty lookup.
 
-4. [ ] **Protect model credentials and tool results.**
-   - [ ] Keep hosted model keys in the environment, never logs or files. Filter records before sending them to the model and enforce access in runtime code regardless of model instructions.
-   - [ ] Make the chosen driver handle HTTP/API errors and malformed provider responses by raising a controlled error for the runtime to convert to `source_unavailable`; keep timeouts bounded and never log authorization headers.
-   - [ ] **Test:** scan outputs for keys/tokens; use hostile document text and requests for forbidden data; confirm no unauthorized record reaches the model or final facts.
+4. [x] **Protect model credentials and tool results.**
+   - [x] Use local Ollama so no hosted key is stored; filter records before sending them to the model and enforce access in runtime code regardless of model instructions.
+   - [x] Make the chosen driver handle HTTP/API errors and malformed provider responses by raising a controlled error for the runtime to convert to `source_unavailable`; keep timeouts bounded and never log authorization headers.
+   - [x] **Tested:** scanned the Finance output for token/key patterns, exercised a hostile document text and a forbidden document request, and verified no inaccessible record or fabricated fact reaches the result.
 
-5. [ ] **Run and evaluate the Finance agent.**
-   - [ ] Run the 20 Finance requests with the chosen free model. Create `EVALS.md` with right/wrong results per case and wording, one quoted failure, the change made, and results after the fix.
-   - [ ] Record the correct expected outcome/facts for each of the 12 cases and all 20 wordings using client data and access rules; do not use repeated identical prompts as the robustness measure.
-   - [ ] **Test:** compare equivalent questions across different wordings; run the connection test model to test the loop independently of the chosen model. Repeating the exact same wording/model settings alone is not evidence of robustness.
+5. [x] **Run and evaluate the Finance agent.**
+   - [x] Run the 20 Finance requests with local Ollama Qwen2.5 3B, Qwen3 8B, and Qwen3.5 4B. `EVALS.md` records all three results per wording and the prompt/parser/runtime changes. The runs matched expected status and facts for 3/20, 15/20, and 5/20 wordings respectively. A prior F18 run produced a false empty answer; a runtime guard now returns `source_unavailable` if the model claims `not_found` without a successful data-source lookup. The Qwen3.5 4B run exercised the docstore outage and returned `source_unavailable`.
+   - [x] Record the expected outcome/facts for all 12 cases and all 20 wordings from sandbox data and access rules.
+   - [x] **Tested:** ran alternate wordings and the connection test model independently. The connection model produced a verified Finance fee fact.
 
 ## Cross-part completion checks
 

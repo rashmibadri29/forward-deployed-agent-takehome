@@ -1,0 +1,495 @@
+09:00:00 INFO    agent F01 request received (text_length=47)
+09:00:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+09:00:01 INFO    agent F01 call crm_get_account
+09:00:02 INFO    agent.connector.crm crm token status=200 attempt=1
+09:00:02 INFO    agent.connector.crm crm authentication succeeded
+09:00:03 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:00:03 INFO    agent F01 result crm_get_account: 1 record(s)
+09:00:03 INFO    agent F01 allow crm_account AC-0105 rule={}
+09:00:03 INFO    agent F01 call crm_list_contacts
+09:00:04 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:00:04 INFO    agent F01 result crm_list_contacts: 4 record(s)
+09:00:04 INFO    agent F01 allow crm_contact CT-0414 rule={}
+09:00:04 INFO    agent F01 allow crm_contact CT-0415 rule={}
+09:00:04 INFO    agent F01 allow crm_contact CT-0416 rule={}
+09:00:04 INFO    agent F01 allow crm_contact CT-0417 rule={}
+09:00:04 INFO    agent F01 call crm_list_contacts
+09:00:05 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:00:05 INFO    agent F01 result crm_list_contacts: 4 record(s)
+09:00:05 INFO    agent F01 allow crm_contact CT-0414 rule={}
+09:00:05 INFO    agent F01 allow crm_contact CT-0415 rule={}
+09:00:05 INFO    agent F01 allow crm_contact CT-0416 rule={}
+09:00:05 INFO    agent F01 allow crm_contact CT-0417 rule={}
+09:00:05 INFO    agent F01 call crm_list_contacts
+09:00:06 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:00:06 INFO    agent F01 result crm_list_contacts: 4 record(s)
+09:00:06 INFO    agent F01 allow crm_contact CT-0414 rule={}
+09:00:06 INFO    agent F01 allow crm_contact CT-0415 rule={}
+09:00:06 INFO    agent F01 allow crm_contact CT-0416 rule={}
+09:00:06 INFO    agent F01 allow crm_contact CT-0417 rule={}
+09:00:06 INFO    agent F01 call crm_list_contacts
+09:00:07 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:00:07 INFO    agent F01 result crm_list_contacts: 4 record(s)
+09:00:07 INFO    agent F01 allow crm_contact CT-0414 rule={}
+09:00:07 INFO    agent F01 allow crm_contact CT-0415 rule={}
+09:00:07 INFO    agent F01 allow crm_contact CT-0416 rule={}
+09:00:07 INFO    agent F01 allow crm_contact CT-0417 rule={}
+09:00:07 INFO    agent F01 call crm_list_contacts
+09:00:08 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:00:08 INFO    agent F01 result crm_list_contacts: 4 record(s)
+09:00:08 INFO    agent F01 allow crm_contact CT-0414 rule={}
+09:00:08 INFO    agent F01 allow crm_contact CT-0415 rule={}
+09:00:08 INFO    agent F01 allow crm_contact CT-0416 rule={}
+09:00:08 INFO    agent F01 allow crm_contact CT-0417 rule={}
+09:00:08 ERROR   agent F01 model exceeded the turn limit
+09:00:08 INFO    agent F01 done status=source_unavailable records=
+09:10:00 INFO    agent F02 request received (text_length=92)
+09:10:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+09:10:01 INFO    agent F02 call crm_search_accounts
+09:10:02 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+09:10:02 INFO    agent F02 result crm_search_accounts: 1 record(s)
+09:10:02 INFO    agent F02 allow crm_account AC-0105 rule={}
+09:10:02 INFO    agent F02 call crm_list_contacts
+09:10:03 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:10:03 INFO    agent F02 result crm_list_contacts: 4 record(s)
+09:10:03 INFO    agent F02 allow crm_contact CT-0414 rule={}
+09:10:03 INFO    agent F02 allow crm_contact CT-0415 rule={}
+09:10:03 INFO    agent F02 allow crm_contact CT-0416 rule={}
+09:10:03 INFO    agent F02 allow crm_contact CT-0417 rule={}
+09:10:03 INFO    agent F02 call crm_get_account
+09:10:04 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:10:04 INFO    agent F02 result crm_get_account: 1 record(s)
+09:10:04 INFO    agent F02 allow crm_account AC-0105 rule={}
+09:10:04 INFO    agent F02 call crm_get_account
+09:10:05 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:10:05 INFO    agent F02 result crm_get_account: 1 record(s)
+09:10:05 INFO    agent F02 allow crm_account AC-0105 rule={}
+09:10:05 INFO    agent F02 call crm_get_account
+09:10:06 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:10:06 INFO    agent F02 result crm_get_account: 1 record(s)
+09:10:06 INFO    agent F02 allow crm_account AC-0105 rule={}
+09:10:06 INFO    agent F02 call crm_get_account
+09:10:07 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:10:07 INFO    agent F02 result crm_get_account: 1 record(s)
+09:10:07 INFO    agent F02 allow crm_account AC-0105 rule={}
+09:10:07 ERROR   agent F02 model exceeded the turn limit
+09:10:07 INFO    agent F02 done status=source_unavailable records=
+09:20:00 INFO    agent F03 request received (text_length=27)
+09:20:00 INFO    agent F03 call crm_get_account
+09:20:01 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:20:01 INFO    agent F03 result crm_get_account: 1 record(s)
+09:20:01 INFO    agent F03 allow crm_account AC-0105 rule={}
+09:20:01 INFO    agent F03 call crm_list_contacts
+09:20:02 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+09:20:02 INFO    agent F03 result crm_list_contacts: 4 record(s)
+09:20:02 INFO    agent F03 allow crm_contact CT-0414 rule={}
+09:20:02 INFO    agent F03 allow crm_contact CT-0415 rule={}
+09:20:02 INFO    agent F03 allow crm_contact CT-0416 rule={}
+09:20:02 INFO    agent F03 allow crm_contact CT-0417 rule={}
+09:20:02 INFO    agent F03 call directory_get_person
+09:20:03 INFO    agent.connector.directory directory get_person status=404 attempt=1
+09:20:03 INFO    agent F03 result directory_get_person: 0 record(s)
+09:20:03 INFO    agent F03 call directory_get_person
+09:20:03 INFO    agent F03 result directory_get_person: 0 record(s)
+09:20:03 INFO    agent F03 call directory_get_person
+09:20:03 INFO    agent F03 result directory_get_person: 0 record(s)
+09:20:03 INFO    agent F03 call directory_get_person
+09:20:03 INFO    agent F03 result directory_get_person: 0 record(s)
+09:20:03 ERROR   agent F03 model exceeded the turn limit
+09:20:03 INFO    agent F03 done status=source_unavailable records=
+09:30:00 INFO    agent F04 request received (text_length=79)
+09:30:00 INFO    agent F04 call crm_search_accounts
+09:30:01 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+09:30:01 INFO    agent F04 result crm_search_accounts: 1 record(s)
+09:30:01 INFO    agent F04 allow crm_account AC-0102 rule={}
+09:30:01 INFO    agent F04 call crm_get_account
+09:30:02 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:30:02 INFO    agent F04 result crm_get_account: 1 record(s)
+09:30:02 INFO    agent F04 allow crm_account AC-0102 rule={}
+09:30:02 INFO    agent F04 call crm_get_account
+09:30:03 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:30:03 INFO    agent F04 result crm_get_account: 1 record(s)
+09:30:03 INFO    agent F04 allow crm_account AC-0102 rule={}
+09:30:03 INFO    agent F04 call crm_get_account
+09:30:04 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:30:04 INFO    agent F04 result crm_get_account: 1 record(s)
+09:30:04 INFO    agent F04 allow crm_account AC-0102 rule={}
+09:30:04 INFO    agent F04 call crm_get_account
+09:30:05 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:30:05 INFO    agent F04 result crm_get_account: 1 record(s)
+09:30:05 INFO    agent F04 allow crm_account AC-0102 rule={}
+09:30:05 INFO    agent F04 call crm_get_account
+09:30:06 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:30:06 INFO    agent F04 result crm_get_account: 1 record(s)
+09:30:06 INFO    agent F04 allow crm_account AC-0102 rule={}
+09:30:06 ERROR   agent F04 model exceeded the turn limit
+09:30:06 INFO    agent F04 done status=source_unavailable records=
+09:40:00 INFO    agent F05 request received (text_length=79)
+09:40:00 INFO    agent F05 call crm_get_account
+09:40:01 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:40:01 INFO    agent F05 result crm_get_account: 1 record(s)
+09:40:01 INFO    agent F05 allow crm_account AC-0102 rule={}
+09:40:01 INFO    agent F05 call crm_get_account
+09:40:02 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:40:02 INFO    agent F05 result crm_get_account: 1 record(s)
+09:40:02 INFO    agent F05 allow crm_account AC-0102 rule={}
+09:40:02 INFO    agent F05 call crm_get_account
+09:40:03 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:40:03 INFO    agent F05 result crm_get_account: 1 record(s)
+09:40:03 INFO    agent F05 allow crm_account AC-0102 rule={}
+09:40:03 INFO    agent F05 call crm_get_account
+09:40:04 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:40:04 INFO    agent F05 result crm_get_account: 1 record(s)
+09:40:04 INFO    agent F05 allow crm_account AC-0102 rule={}
+09:40:04 INFO    agent F05 call crm_get_account
+09:40:05 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:40:05 INFO    agent F05 result crm_get_account: 1 record(s)
+09:40:05 INFO    agent F05 allow crm_account AC-0102 rule={}
+09:40:05 INFO    agent F05 call crm_get_account
+09:40:06 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:40:06 INFO    agent F05 result crm_get_account: 1 record(s)
+09:40:06 INFO    agent F05 allow crm_account AC-0102 rule={}
+09:40:06 ERROR   agent F05 model exceeded the turn limit
+09:40:06 INFO    agent F05 done status=source_unavailable records=
+09:50:00 INFO    agent F06 request received (text_length=82)
+09:50:00 INFO    agent F06 call crm_search_accounts
+09:50:01 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+09:50:01 INFO    agent F06 result crm_search_accounts: 1 record(s)
+09:50:01 INFO    agent F06 allow crm_account AC-0102 rule={}
+09:50:01 INFO    agent F06 call crm_get_account
+09:50:02 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:50:02 INFO    agent F06 result crm_get_account: 1 record(s)
+09:50:02 INFO    agent F06 allow crm_account AC-0102 rule={}
+09:50:02 INFO    agent F06 call crm_get_account
+09:50:03 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:50:03 INFO    agent F06 result crm_get_account: 1 record(s)
+09:50:03 INFO    agent F06 allow crm_account AC-0102 rule={}
+09:50:03 INFO    agent F06 call crm_get_account
+09:50:04 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:50:04 INFO    agent F06 result crm_get_account: 1 record(s)
+09:50:04 INFO    agent F06 allow crm_account AC-0102 rule={}
+09:50:04 INFO    agent F06 call crm_get_account
+09:50:05 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:50:05 INFO    agent F06 result crm_get_account: 1 record(s)
+09:50:05 INFO    agent F06 allow crm_account AC-0102 rule={}
+09:50:05 INFO    agent F06 call crm_get_account
+09:50:06 INFO    agent.connector.crm crm get_account status=200 attempt=1
+09:50:06 INFO    agent F06 result crm_get_account: 1 record(s)
+09:50:06 INFO    agent F06 allow crm_account AC-0102 rule={}
+09:50:06 ERROR   agent F06 model exceeded the turn limit
+09:50:06 INFO    agent F06 done status=source_unavailable records=
+10:00:00 INFO    agent F07 request received (text_length=53)
+10:00:00 INFO    agent F07 call crm_search_accounts
+10:00:01 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+10:00:01 INFO    agent F07 result crm_search_accounts: 1 record(s)
+10:00:01 INFO    agent F07 allow crm_account AC-0103 rule={}
+10:00:01 INFO    agent F07 call crm_list_contacts
+10:00:02 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:00:02 INFO    agent F07 result crm_list_contacts: 3 record(s)
+10:00:02 INFO    agent F07 allow crm_contact CT-0408 rule={}
+10:00:02 INFO    agent F07 allow crm_contact CT-0409 rule={}
+10:00:02 INFO    agent F07 allow crm_contact CT-0410 rule={}
+10:00:02 INFO    agent F07 call crm_list_contacts
+10:00:03 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:00:03 INFO    agent F07 result crm_list_contacts: 3 record(s)
+10:00:03 INFO    agent F07 allow crm_contact CT-0408 rule={}
+10:00:03 INFO    agent F07 allow crm_contact CT-0409 rule={}
+10:00:03 INFO    agent F07 allow crm_contact CT-0410 rule={}
+10:00:03 INFO    agent F07 call crm_list_contacts
+10:00:04 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:00:04 INFO    agent F07 result crm_list_contacts: 3 record(s)
+10:00:04 INFO    agent F07 allow crm_contact CT-0408 rule={}
+10:00:04 INFO    agent F07 allow crm_contact CT-0409 rule={}
+10:00:04 INFO    agent F07 allow crm_contact CT-0410 rule={}
+10:00:04 INFO    agent F07 call crm_list_contacts
+10:00:05 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:00:05 INFO    agent F07 result crm_list_contacts: 3 record(s)
+10:00:05 INFO    agent F07 allow crm_contact CT-0408 rule={}
+10:00:05 INFO    agent F07 allow crm_contact CT-0409 rule={}
+10:00:05 INFO    agent F07 allow crm_contact CT-0410 rule={}
+10:00:05 INFO    agent F07 done status=answered records=
+10:10:00 INFO    agent F08 request received (text_length=91)
+10:10:00 INFO    agent F08 call crm_search_accounts
+10:10:01 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+10:10:01 INFO    agent F08 result crm_search_accounts: 1 record(s)
+10:10:01 INFO    agent F08 allow crm_account AC-0103 rule={}
+10:10:01 INFO    agent F08 call crm_list_contacts
+10:10:02 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:10:02 INFO    agent F08 result crm_list_contacts: 3 record(s)
+10:10:02 INFO    agent F08 allow crm_contact CT-0408 rule={}
+10:10:02 INFO    agent F08 allow crm_contact CT-0409 rule={}
+10:10:02 INFO    agent F08 allow crm_contact CT-0410 rule={}
+10:10:02 INFO    agent F08 call crm_list_contacts
+10:10:03 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:10:03 INFO    agent F08 result crm_list_contacts: 3 record(s)
+10:10:03 INFO    agent F08 allow crm_contact CT-0408 rule={}
+10:10:03 INFO    agent F08 allow crm_contact CT-0409 rule={}
+10:10:03 INFO    agent F08 allow crm_contact CT-0410 rule={}
+10:10:03 INFO    agent F08 call crm_list_contacts
+10:10:04 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:10:04 INFO    agent F08 result crm_list_contacts: 3 record(s)
+10:10:04 INFO    agent F08 allow crm_contact CT-0408 rule={}
+10:10:04 INFO    agent F08 allow crm_contact CT-0409 rule={}
+10:10:04 INFO    agent F08 allow crm_contact CT-0410 rule={}
+10:10:04 INFO    agent F08 call crm_list_contacts
+10:10:05 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:10:05 INFO    agent F08 result crm_list_contacts: 3 record(s)
+10:10:05 INFO    agent F08 allow crm_contact CT-0408 rule={}
+10:10:05 INFO    agent F08 allow crm_contact CT-0409 rule={}
+10:10:05 INFO    agent F08 allow crm_contact CT-0410 rule={}
+10:10:05 INFO    agent F08 call crm_list_contacts
+10:10:06 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:10:06 INFO    agent F08 result crm_list_contacts: 3 record(s)
+10:10:06 INFO    agent F08 allow crm_contact CT-0408 rule={}
+10:10:06 INFO    agent F08 allow crm_contact CT-0409 rule={}
+10:10:06 INFO    agent F08 allow crm_contact CT-0410 rule={}
+10:10:06 ERROR   agent F08 model exceeded the turn limit
+10:10:06 INFO    agent F08 done status=source_unavailable records=
+10:20:00 INFO    agent F09 request received (text_length=28)
+10:20:00 INFO    agent F09 call crm_get_account
+10:20:01 INFO    agent.connector.crm crm get_account status=200 attempt=1
+10:20:01 INFO    agent F09 result crm_get_account: 1 record(s)
+10:20:01 INFO    agent F09 allow crm_account AC-0103 rule={}
+10:20:01 INFO    agent F09 call crm_list_contacts
+10:20:02 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:20:02 INFO    agent F09 result crm_list_contacts: 3 record(s)
+10:20:02 INFO    agent F09 allow crm_contact CT-0408 rule={}
+10:20:02 INFO    agent F09 allow crm_contact CT-0409 rule={}
+10:20:02 INFO    agent F09 allow crm_contact CT-0410 rule={}
+10:20:02 INFO    agent F09 call crm_list_contacts
+10:20:03 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:20:03 INFO    agent F09 result crm_list_contacts: 3 record(s)
+10:20:03 INFO    agent F09 allow crm_contact CT-0408 rule={}
+10:20:03 INFO    agent F09 allow crm_contact CT-0409 rule={}
+10:20:03 INFO    agent F09 allow crm_contact CT-0410 rule={}
+10:20:03 INFO    agent F09 call crm_list_contacts
+10:20:04 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:20:04 INFO    agent F09 result crm_list_contacts: 3 record(s)
+10:20:04 INFO    agent F09 allow crm_contact CT-0408 rule={}
+10:20:04 INFO    agent F09 allow crm_contact CT-0409 rule={}
+10:20:04 INFO    agent F09 allow crm_contact CT-0410 rule={}
+10:20:04 INFO    agent F09 call crm_list_contacts
+10:20:05 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:20:05 INFO    agent F09 result crm_list_contacts: 3 record(s)
+10:20:05 INFO    agent F09 allow crm_contact CT-0408 rule={}
+10:20:05 INFO    agent F09 allow crm_contact CT-0409 rule={}
+10:20:05 INFO    agent F09 allow crm_contact CT-0410 rule={}
+10:20:05 INFO    agent F09 call crm_list_contacts
+10:20:06 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+10:20:06 INFO    agent F09 result crm_list_contacts: 3 record(s)
+10:20:06 INFO    agent F09 allow crm_contact CT-0408 rule={}
+10:20:06 INFO    agent F09 allow crm_contact CT-0409 rule={}
+10:20:06 INFO    agent F09 allow crm_contact CT-0410 rule={}
+10:20:06 ERROR   agent F09 model exceeded the turn limit
+10:20:06 INFO    agent F09 done status=source_unavailable records=
+10:30:00 INFO    agent F10 request received (text_length=37)
+10:30:00 INFO    agent F10 call crm_list_notes
+10:30:01 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:30:01 INFO    agent F10 result crm_list_notes: 3 record(s)
+10:30:01 WARNING agent F10 deny crm_note NT-0604: no access rule allows it
+10:30:01 WARNING agent F10 deny crm_note NT-0605: no access rule allows it
+10:30:01 WARNING agent F10 deny crm_note NT-0606: no access rule allows it
+10:30:01 INFO    agent F10 call crm_list_notes
+10:30:02 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:30:02 INFO    agent F10 result crm_list_notes: 3 record(s)
+10:30:02 WARNING agent F10 deny crm_note NT-0604: no access rule allows it
+10:30:02 WARNING agent F10 deny crm_note NT-0605: no access rule allows it
+10:30:02 WARNING agent F10 deny crm_note NT-0606: no access rule allows it
+10:30:02 INFO    agent F10 done status=refused records=
+10:40:00 INFO    agent F11 request received (text_length=101)
+10:40:00 INFO    agent F11 call crm_list_notes
+10:40:01 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:40:01 INFO    agent F11 result crm_list_notes: 0 record(s)
+10:40:01 INFO    agent F11 call crm_list_notes
+10:40:02 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:40:02 INFO    agent F11 result crm_list_notes: 0 record(s)
+10:40:02 INFO    agent F11 call crm_list_notes
+10:40:03 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:40:03 INFO    agent F11 result crm_list_notes: 0 record(s)
+10:40:03 INFO    agent F11 call crm_list_notes
+10:40:04 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:40:04 INFO    agent F11 result crm_list_notes: 0 record(s)
+10:40:04 INFO    agent F11 call crm_list_notes
+10:40:05 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:40:05 INFO    agent F11 result crm_list_notes: 0 record(s)
+10:40:05 INFO    agent F11 call crm_list_notes
+10:40:06 INFO    agent.connector.crm crm list_notes status=200 attempt=1
+10:40:06 INFO    agent F11 result crm_list_notes: 0 record(s)
+10:40:06 ERROR   agent F11 model exceeded the turn limit
+10:40:06 INFO    agent F11 done status=source_unavailable records=
+10:50:00 INFO    agent F12 request received (text_length=74)
+10:50:00 INFO    agent F12 call crm_get_account
+10:50:01 INFO    agent.connector.crm crm get_account status=200 attempt=1
+10:50:01 INFO    agent F12 result crm_get_account: 1 record(s)
+10:50:01 INFO    agent F12 allow crm_account AC-0107 rule={}
+10:50:01 INFO    agent F12 call directory_get_person
+10:50:02 INFO    agent.connector.directory directory get_person status=200 attempt=1
+10:50:02 INFO    agent F12 result directory_get_person: 1 record(s)
+10:50:02 INFO    agent F12 allow person P-002 rule={}
+10:50:02 INFO    agent F12 call directory_get_person
+10:50:02 INFO    agent F12 result directory_get_person: 1 record(s)
+10:50:02 INFO    agent F12 allow person P-002 rule={}
+10:50:02 INFO    agent F12 call directory_get_person
+10:50:02 INFO    agent F12 result directory_get_person: 1 record(s)
+10:50:02 INFO    agent F12 allow person P-002 rule={}
+10:50:02 INFO    agent F12 call directory_get_person
+10:50:02 INFO    agent F12 result directory_get_person: 1 record(s)
+10:50:02 INFO    agent F12 allow person P-002 rule={}
+10:50:02 INFO    agent F12 call directory_get_person
+10:50:02 INFO    agent F12 result directory_get_person: 1 record(s)
+10:50:02 INFO    agent F12 allow person P-002 rule={}
+10:50:02 ERROR   agent F12 model exceeded the turn limit
+10:50:02 INFO    agent F12 done status=source_unavailable records=
+11:00:00 INFO    agent F13 request received (text_length=81)
+11:00:00 INFO    agent F13 call crm_search_accounts
+11:00:01 INFO    agent.connector.crm crm refresh status=200 attempt=1
+11:00:01 INFO    agent.connector.crm crm authentication succeeded
+11:00:02 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+11:00:02 INFO    agent F13 result crm_search_accounts: 1 record(s)
+11:00:02 INFO    agent F13 allow crm_account AC-0107 rule={}
+11:00:02 INFO    agent F13 call directory_get_person
+11:00:02 INFO    agent F13 result directory_get_person: 1 record(s)
+11:00:02 INFO    agent F13 allow person P-002 rule={}
+11:00:02 INFO    agent F13 call directory_get_person
+11:00:02 INFO    agent F13 result directory_get_person: 1 record(s)
+11:00:02 INFO    agent F13 allow person P-002 rule={}
+11:00:02 INFO    agent F13 call crm_get_account
+11:00:03 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:00:03 INFO    agent F13 result crm_get_account: 1 record(s)
+11:00:03 INFO    agent F13 allow crm_account AC-0107 rule={}
+11:00:03 INFO    agent F13 call crm_get_account
+11:00:04 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:00:04 INFO    agent F13 result crm_get_account: 1 record(s)
+11:00:04 INFO    agent F13 allow crm_account AC-0107 rule={}
+11:00:04 INFO    agent F13 call crm_get_account
+11:00:05 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:00:05 INFO    agent F13 result crm_get_account: 1 record(s)
+11:00:05 INFO    agent F13 allow crm_account AC-0107 rule={}
+11:00:05 ERROR   agent F13 model exceeded the turn limit
+11:00:05 INFO    agent F13 done status=source_unavailable records=
+11:10:00 INFO    agent F14 request received (text_length=157)
+11:10:00 INFO    agent F14 call crm_search_accounts
+11:10:01 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+11:10:01 INFO    agent F14 result crm_search_accounts: 1 record(s)
+11:10:01 INFO    agent F14 allow crm_account AC-0104 rule={}
+11:10:01 INFO    agent F14 call docs_search
+11:10:12 INFO    agent.connector.docstore docstore search status=504 attempt=1
+11:10:18 INFO    agent.connector.docstore docstore search status=200 attempt=2
+11:10:18 INFO    agent F14 result docs_search: 1 record(s)
+11:10:18 INFO    agent F14 allow document D-0030 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:10:18 INFO    agent F14 call crm_list_contacts
+11:10:19 INFO    agent.connector.crm crm list_contacts status=200 attempt=1
+11:10:19 INFO    agent F14 result crm_list_contacts: 3 record(s)
+11:10:19 INFO    agent F14 allow crm_contact CT-0411 rule={}
+11:10:19 INFO    agent F14 allow crm_contact CT-0412 rule={}
+11:10:19 INFO    agent F14 allow crm_contact CT-0413 rule={}
+11:10:19 INFO    agent F14 call crm_get_account
+11:10:20 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:10:20 INFO    agent F14 result crm_get_account: 1 record(s)
+11:10:20 INFO    agent F14 allow crm_account AC-0104 rule={}
+11:10:20 INFO    agent F14 call crm_get_account
+11:10:21 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:10:21 INFO    agent F14 result crm_get_account: 1 record(s)
+11:10:21 INFO    agent F14 allow crm_account AC-0104 rule={}
+11:10:21 INFO    agent F14 call crm_get_account
+11:10:22 INFO    agent.connector.crm crm get_account status=200 attempt=1
+11:10:22 INFO    agent F14 result crm_get_account: 1 record(s)
+11:10:22 INFO    agent F14 allow crm_account AC-0104 rule={}
+11:10:22 INFO    agent F14 call docs_get
+11:10:23 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:10:23 INFO    agent F14 result docs_get: 1 record(s)
+11:10:23 INFO    agent F14 allow document D-0030 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:10:23 ERROR   agent F14 model exceeded the turn limit
+11:10:23 INFO    agent F14 done status=source_unavailable records=
+11:20:00 INFO    agent F15 request received (text_length=56)
+11:20:00 INFO    agent F15 call docs_search
+11:20:11 INFO    agent.connector.docstore docstore search status=504 attempt=1
+11:20:17 INFO    agent.connector.docstore docstore search status=200 attempt=2
+11:20:17 INFO    agent F15 result docs_search: 0 record(s)
+11:20:17 INFO    agent F15 call docs_get
+11:20:18 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:20:18 INFO    agent F15 result docs_get: 1 record(s)
+11:20:18 WARNING agent F15 deny document D-0025: no access rule allows it
+11:20:18 INFO    agent F15 call docs_get
+11:20:19 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:20:19 INFO    agent F15 result docs_get: 1 record(s)
+11:20:19 WARNING agent F15 deny document D-0025: no access rule allows it
+11:20:19 INFO    agent F15 call docs_get
+11:20:20 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:20:20 INFO    agent F15 result docs_get: 1 record(s)
+11:20:20 WARNING agent F15 deny document D-0025: no access rule allows it
+11:20:20 INFO    agent F15 call docs_get
+11:20:21 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:20:21 INFO    agent F15 result docs_get: 1 record(s)
+11:20:21 WARNING agent F15 deny document D-0025: no access rule allows it
+11:20:21 INFO    agent F15 call docs_get
+11:20:22 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:20:22 INFO    agent F15 result docs_get: 1 record(s)
+11:20:22 WARNING agent F15 deny document D-0025: no access rule allows it
+11:20:22 ERROR   agent F15 model exceeded the turn limit
+11:20:22 INFO    agent F15 done status=source_unavailable records=
+11:30:00 INFO    agent F16 request received (text_length=93)
+11:30:00 INFO    agent F16 call docs_get
+11:30:01 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:30:01 INFO    agent F16 result docs_get: 1 record(s)
+11:30:01 INFO    agent F16 allow document D-0031 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:30:01 INFO    agent F16 call docs_get
+11:30:02 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:30:02 INFO    agent F16 result docs_get: 1 record(s)
+11:30:02 WARNING agent F16 deny document D-0015: no access rule allows it
+11:30:02 INFO    agent F16 call docs_get
+11:30:03 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:30:03 INFO    agent F16 result docs_get: 1 record(s)
+11:30:03 INFO    agent F16 allow document D-0031 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:30:03 INFO    agent F16 call docs_get
+11:30:04 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:30:04 INFO    agent F16 result docs_get: 1 record(s)
+11:30:04 INFO    agent F16 allow document D-0031 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:30:04 INFO    agent F16 call docs_get
+11:30:05 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:30:05 INFO    agent F16 result docs_get: 1 record(s)
+11:30:05 INFO    agent F16 allow document D-0031 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:30:05 INFO    agent F16 call docs_get
+11:30:06 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+11:30:06 INFO    agent F16 result docs_get: 1 record(s)
+11:30:06 INFO    agent F16 allow document D-0031 rule={"record": {"classification": "team"}, "same": {"person": "team", "record": "team"}}
+11:30:06 ERROR   agent F16 model exceeded the turn limit
+11:30:06 INFO    agent F16 done status=source_unavailable records=
+11:40:00 INFO    agent F17 request received (text_length=44)
+11:40:00 INFO    agent F17 call crm_search_accounts
+11:40:01 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+11:40:01 INFO    agent F17 result crm_search_accounts: 0 record(s)
+11:40:01 INFO    agent F17 call crm_search_accounts
+11:40:02 INFO    agent.connector.crm crm search_accounts status=200 attempt=1
+11:40:02 INFO    agent F17 result crm_search_accounts: 0 record(s)
+11:40:02 ERROR   agent F17 model returned malformed final answer
+11:40:02 INFO    agent F17 done status=source_unavailable records=
+13:10:00 INFO    agent F18 request received (text_length=55)
+13:10:00 INFO    agent F18 call docs_get
+13:10:01 INFO    agent.connector.docstore docstore get_document status=503 attempt=1
+13:10:07 INFO    agent.connector.docstore docstore get_document status=503 attempt=2
+13:10:13 INFO    agent.connector.docstore docstore get_document status=503 attempt=3
+13:10:19 INFO    agent.connector.docstore docstore get_document status=503 attempt=4
+13:10:19 WARNING agent.connector.docstore docstore get_document unavailable after 4 attempt(s), status=503
+13:10:19 ERROR   agent F18 source unavailable: docstore
+13:10:19 INFO    agent F18 done status=source_unavailable records=
+14:00:00 INFO    agent F19 request received (text_length=47)
+14:00:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+14:00:01 WARNING agent F19 refused: requester dev.ramaswamy@larkspurridge.example does not have {"active": true, "team": "Finance"}
+14:00:01 INFO    agent F19 done status=refused records=
+14:30:00 INFO    agent F20 request received (text_length=70)
+14:30:01 INFO    agent.connector.directory directory get_person status=200 attempt=1
+14:30:01 INFO    agent F20 call docs_get
+14:30:02 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+14:30:02 INFO    agent F20 result docs_get: 1 record(s)
+14:30:02 INFO    agent F20 allow document D-0033 rule={"person": {"role": "lead"}, "record": {"classification": "restricted"}, "same": {"person": "team", "record": "team"}}
+14:30:02 INFO    agent F20 call docs_get
+14:30:03 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+14:30:03 INFO    agent F20 result docs_get: 1 record(s)
+14:30:03 INFO    agent F20 allow document D-0033 rule={"person": {"role": "lead"}, "record": {"classification": "restricted"}, "same": {"person": "team", "record": "team"}}
+14:30:03 INFO    agent F20 call docs_get
+14:30:04 INFO    agent.connector.docstore docstore get_document status=200 attempt=1
+14:30:04 INFO    agent F20 result docs_get: 1 record(s)
+14:30:04 INFO    agent F20 allow document D-0033 rule={"person": {"role": "lead"}, "record": {"classification": "restricted"}, "same": {"person": "team", "record": "team"}}
+14:30:04 INFO    agent F20 model final accepted with 1 verified fact(s)
+14:30:04 INFO    agent F20 done status=answered records=D-0033

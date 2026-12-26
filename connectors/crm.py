@@ -82,6 +82,11 @@ class CRMConnector:
     def list_accounts(self, owner_team):
         return [account_record(a) for a in self._list("list_accounts", crm.list_accounts, owner_team=owner_team)]
 
+    def search_accounts(self, text):
+        if not isinstance(text, str):
+            raise SourceUnavailable("crm", "invalid account search text")
+        return [account_record(a) for a in self._list("search_accounts", crm.search_accounts, text=text)]
+
     def get_account(self, account_id):
         response = self._call("get_account", crm.get_account, account_id=account_id)
         if response.get("status") == 404:

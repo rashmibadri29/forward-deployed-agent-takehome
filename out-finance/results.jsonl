@@ -1,0 +1,20 @@
+{"answer": "CT-0415 role: Billing", "facts": [{"field": "role", "record_id": "CT-0415", "value": "Billing"}], "record_ids": ["CT-0415"], "request_id": "F01", "status": "answered"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F02", "status": "source_unavailable"}
+{"answer": "CT-0415 role: Billing", "facts": [{"field": "role", "record_id": "CT-0415", "value": "Billing"}], "record_ids": ["CT-0415"], "request_id": "F03", "status": "answered"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F04", "status": "source_unavailable"}
+{"answer": "AC-0102 fee_bp: 35; AC-0102 billing_frequency: monthly", "facts": [{"field": "fee_bp", "record_id": "AC-0102", "value": 35}, {"field": "billing_frequency", "record_id": "AC-0102", "value": "monthly"}], "record_ids": ["AC-0102"], "request_id": "F05", "status": "answered"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F06", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F07", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F08", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F09", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F10", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F11", "status": "source_unavailable"}
+{"answer": "CT-0421 name: Dario Underhill; CT-0421 office: London", "facts": [{"field": "name", "record_id": "CT-0421", "value": "Dario Underhill"}, {"field": "office", "record_id": "CT-0421", "value": "London"}], "record_ids": ["CT-0421"], "request_id": "F12", "status": "answered"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F13", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F14", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F15", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F16", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F17", "status": "source_unavailable"}
+{"answer": "Source unavailable: agent.", "facts": [], "record_ids": [], "request_id": "F18", "status": "source_unavailable"}
+{"answer": "Refused: this agent may not serve the requester.", "facts": [], "record_ids": [], "request_id": "F19", "status": "refused"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F20", "status": "source_unavailable"}

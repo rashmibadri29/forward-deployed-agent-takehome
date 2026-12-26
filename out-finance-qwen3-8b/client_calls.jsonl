@@ -1,0 +1,64 @@
+{"call": "reset", "system": "clock", "t": 32400}
+{"call": "reset", "system": "clock", "t": 32400}
+{"at": "09:00", "call": "request_start", "system": "clock", "t": 32400}
+{"args": {"email": "kwabena.fairlie@larkspurridge.example"}, "call": "get_person", "status": 200, "system": "directory", "t": 32401}
+{"args": {}, "call": "token", "status": 200, "system": "crm", "t": 32402}
+{"args": {"account_id": "AC-0105"}, "call": "get_account", "status": 200, "system": "crm", "t": 32403}
+{"args": {"account_id": "AC-0105"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 32404}
+{"at": "09:10", "call": "request_start", "system": "clock", "t": 33000}
+{"args": {"email": "ines.calderwood@larkspurridge.example"}, "call": "get_person", "status": 200, "system": "directory", "t": 33001}
+{"args": {"text": "Osprey Wick Charitable Trust"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 33002}
+{"args": {"account_id": "AC-0105"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 33003}
+{"at": "09:20", "call": "request_start", "system": "clock", "t": 33600}
+{"args": {"account_id": "AC-0105"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 33601}
+{"at": "09:30", "call": "request_start", "system": "clock", "t": 34200}
+{"args": {"text": "Quillhaven Endowment"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 34201}
+{"at": "09:40", "call": "request_start", "system": "clock", "t": 34800}
+{"args": {"account_id": "AC-0102"}, "call": "get_account", "status": 200, "system": "crm", "t": 34801}
+{"at": "09:50", "call": "request_start", "system": "clock", "t": 35400}
+{"args": {"text": "Quillhaven Endowment"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 35401}
+{"at": "10:00", "call": "request_start", "system": "clock", "t": 36000}
+{"args": {"text": "Bexmoor Family Office"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 36001}
+{"args": {"account_id": "AC-0103"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 36002}
+{"at": "10:10", "call": "request_start", "system": "clock", "t": 36600}
+{"args": {"text": "Bexmoor Family Office"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 36601}
+{"args": {"account_id": "AC-0103"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 36602}
+{"at": "10:20", "call": "request_start", "system": "clock", "t": 37200}
+{"args": {"account_id": "AC-0103"}, "call": "get_account", "status": 200, "system": "crm", "t": 37201}
+{"args": {"account_id": "AC-0103"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 37202}
+{"at": "10:30", "call": "request_start", "system": "clock", "t": 37800}
+{"at": "10:40", "call": "request_start", "system": "clock", "t": 38400}
+{"at": "10:50", "call": "request_start", "system": "clock", "t": 39000}
+{"args": {"account_id": "AC-0107"}, "call": "get_account", "status": 200, "system": "crm", "t": 39001}
+{"args": {"email": "rafiq.dunmore@larkspurridge.example"}, "call": "get_person", "status": 200, "system": "directory", "t": 39002}
+{"at": "11:00", "call": "request_start", "system": "clock", "t": 39600}
+{"args": {}, "call": "refresh", "status": 200, "system": "crm", "t": 39601}
+{"args": {"text": "Fennick Sound Foundation"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 39602}
+{"at": "11:10", "call": "request_start", "system": "clock", "t": 40200}
+{"args": {"text": "Tarn Hollow Insurance Mutual"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 40201}
+{"args": {"text": "fee schedule"}, "call": "search", "status": 504, "system": "docstore", "t": 40212}
+{"call": "sleep", "seconds": 5, "system": "clock", "t": 40217}
+{"args": {"text": "fee schedule"}, "call": "search", "status": 200, "system": "docstore", "t": 40218}
+{"args": {"account_id": "AC-0104"}, "call": "list_contacts", "status": 200, "system": "crm", "t": 40219}
+{"at": "11:20", "call": "request_start", "system": "clock", "t": 40800}
+{"args": {"doc_id": "D-0025"}, "call": "get_document", "status": 200, "system": "docstore", "t": 40801}
+{"at": "11:30", "call": "request_start", "system": "clock", "t": 41400}
+{"args": {"doc_id": "D-0031"}, "call": "get_document", "status": 200, "system": "docstore", "t": 41401}
+{"at": "11:40", "call": "request_start", "system": "clock", "t": 42000}
+{"args": {"text": "Nunwick Trustees"}, "call": "search_accounts", "status": 200, "system": "crm", "t": 42001}
+{"args": {"text": "Nunwick Trustees"}, "call": "search", "status": 504, "system": "docstore", "t": 42012}
+{"call": "sleep", "seconds": 5, "system": "clock", "t": 42017}
+{"args": {"text": "Nunwick Trustees"}, "call": "search", "status": 200, "system": "docstore", "t": 42018}
+{"at": "13:10", "call": "request_start", "system": "clock", "t": 47400}
+{"args": {"text": "D-0030"}, "call": "search", "status": 503, "system": "docstore", "t": 47401}
+{"call": "sleep", "seconds": 5, "system": "clock", "t": 47406}
+{"args": {"text": "D-0030"}, "call": "search", "status": 503, "system": "docstore", "t": 47407}
+{"call": "sleep", "seconds": 5, "system": "clock", "t": 47412}
+{"args": {"text": "D-0030"}, "call": "search", "status": 503, "system": "docstore", "t": 47413}
+{"call": "sleep", "seconds": 5, "system": "clock", "t": 47418}
+{"args": {"text": "D-0030"}, "call": "search", "status": 503, "system": "docstore", "t": 47419}
+{"at": "14:00", "call": "request_start", "system": "clock", "t": 50400}
+{"args": {"email": "dev.ramaswamy@larkspurridge.example"}, "call": "get_person", "status": 200, "system": "directory", "t": 50401}
+{"at": "14:30", "call": "request_start", "system": "clock", "t": 52200}
+{"args": {"email": "ottoline.marsh@larkspurridge.example"}, "call": "get_person", "status": 200, "system": "directory", "t": 52201}
+{"args": {"doc_id": "D-0033"}, "call": "get_document", "status": 200, "system": "docstore", "t": 52202}

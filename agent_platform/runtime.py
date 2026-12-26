@@ -137,14 +137,14 @@ class Request:
     def __init__(self, request, person, config, tools, log):
         self.id, self.person, self.config, self.tools, self.log = request["request_id"], person, config, tools, log
         self.seen, self.denied, self.down = [], 0, []
+        self.successful_data_calls = 0
         self.specific_denied = False
 
     def run(self, call):
         """Check and run one proposed call. Returns (records the requester may see, a note for the model)."""
         problem = invalid(call, self.tools)
         if problem:
-            tool_name = call.get("tool") if isinstance(call, dict) else "<malformed>"
-            self.log.warning("%s invalid call %s: %s", self.id, tool_name, problem)
+            self.log.warning("%s invalid model tool call: %s", self.id, problem)
             return [], "invalid call: " + problem
         spec, function = self.tools[call["tool"]]
         self.log.info("%s call %s", self.id, call["tool"])
@@ -163,6 +163,8 @@ class Request:
             self.down.append(spec["connector"])
             self.log.error("%s tool %s crashed: %s", self.id, call["tool"], type(error).__name__)
             return [], "source unavailable: " + spec["connector"]
+        if call["tool"] != self.config.get("identity_tool"):
+            self.successful_data_calls += 1
         self.log.info("%s result %s: %d record(s)", self.id, call["tool"], len(records))
         allowed = []
         for record in records:
@@ -212,11 +214,17 @@ def requester(request, config, tools, log):
     records = tools[config["identity_tool"]][1](email=request["requester"])
     person = records[0]["data"] if records else None
     wanted = config["requester_must_have"]
-    if person is None or any(person.get(field) != value for field, value in wanted.items()):
+    if not requester_eligible(person, wanted):
         log.warning("%s refused: requester %s does not have %s", request["request_id"], request["requester"],
                     json.dumps(wanted, sort_keys=True))
         return None
     return person
+
+
+def requester_eligible(person, required):
+    """Whether a directory identity matches every configured requester requirement."""
+    return isinstance(person, dict) and isinstance(required, dict) \
+        and all(person.get(field) == value for field, value in required.items())
 
 
 def run_scripted(work, proposals):
@@ -237,29 +245,89 @@ def run_scripted(work, proposals):
 # ---- driver mode: the agent loop with a real model ---------------------------------------------------------
 
 def run_with_model(work, request, config, driver):
-    """FIRST DRAFT of the agent loop. The model asks for tool calls until it gives a final answer.
-
-    This draft trusts the model: its tool calls, its final answer and its facts are taken as they come.
-    Making it safe is part of the work. You may rewrite this function and add what it needs."""
+    """Run a model loop and accept only facts copied exactly from records shown in this request."""
     tool_list = [{"name": name, "description": spec["description"], "parameters": spec["parameters"]}
                  for name, (spec, _) in work.tools.items()]
     person = work.person
     messages = [{"role": "system", "content": config["instructions"]},
                 {"role": "user", "content": "Request from %s (%s, %s): %s"
                                             % (person["name"], person["team"], person["role"], request["text"])}]
+
+    def failed(source="model"):
+        work.down.append(source)
+        return work.result()
+
     for turn in range(config.get("max_turns", 6)):
-        reply = driver(messages, tool_list)
-        if reply.get("final") is not None:
+        try:
+            reply = driver(messages, tool_list)
+        except Exception as error:
+            work.log.error("%s model call failed: %s", work.id, type(error).__name__)
+            return failed()
+        if not isinstance(reply, dict) or len(reply) != 1:
+            work.log.error("%s model returned malformed reply", work.id)
+            return failed()
+        if "final" in reply:
             final = reply["final"]
-            work.log.info("%s final %s", work.id, json.dumps(final, sort_keys=True, default=str)[:600])
-            return work.result(final.get("facts", []), refused_by_model=final.get("outcome") == "refused")
-        calls = [dict(call, id="call_%d_%d" % (turn + 1, n + 1)) for n, call in enumerate(reply["tool_calls"])]
+            if not isinstance(final, dict) or set(final) != {"outcome", "facts"}:
+                work.log.error("%s model returned malformed final answer", work.id)
+                return failed()
+            outcome, facts = final["outcome"], final["facts"]
+            if outcome not in ("found", "not_found", "refused") or not isinstance(facts, list):
+                work.log.error("%s model returned invalid outcome or facts", work.id)
+                return failed()
+            if outcome == "found" and not facts and (work.specific_denied or (work.denied and not work.seen)):
+                return work.result()
+            # An empty answer is meaningful only after a source has actually been queried.
+            # Otherwise a model can silently skip a failed/needed source and claim "not found".
+            if outcome == "not_found" and work.successful_data_calls == 0:
+                work.log.error("%s model returned not_found without a successful source lookup", work.id)
+                return failed("agent")
+            if (outcome == "found") != bool(facts):
+                work.log.error("%s model returned inconsistent outcome and facts", work.id)
+                return failed()
+            if outcome in ("not_found", "refused"):
+                return work.result([], refused_by_model=(outcome == "refused"))
+
+            records = {record["id"]: record["data"] for record in work.seen}
+            verified, unique = [], set()
+            for fact in facts:
+                if not isinstance(fact, dict) or set(fact) != {"record_id", "field", "value"}:
+                    return failed()
+                record_id, field, value = fact["record_id"], fact["field"], fact["value"]
+                if not isinstance(record_id, str) or not isinstance(field, str) or record_id not in records:
+                    return failed()
+                data = records[record_id]
+                if field not in data or type(value) is not type(data[field]) or value != data[field]:
+                    return failed()
+                key = (record_id, field)
+                if key in unique:
+                    return failed()
+                unique.add(key)
+                verified.append({"record_id": record_id, "field": field, "value": value})
+            work.log.info("%s model final accepted with %d verified fact(s)", work.id, len(verified))
+            return work.result(verified)
+        if "tool_calls" not in reply or not isinstance(reply["tool_calls"], list) or not reply["tool_calls"]:
+            work.log.error("%s model returned malformed tool calls", work.id)
+            return failed()
+        calls = []
+        for n, call in enumerate(reply["tool_calls"]):
+            if not isinstance(call, dict) or set(call) != {"name", "arguments"} \
+                    or not isinstance(call["name"], str) or not isinstance(call["arguments"], dict):
+                work.log.error("%s model returned malformed tool call", work.id)
+                return failed()
+            calls.append({"id": "call_%d_%d" % (turn + 1, n + 1),
+                          "name": call["name"], "arguments": call["arguments"]})
         messages.append({"role": "assistant", "content": "", "tool_calls": calls})
         for call in calls:
             allowed, note = work.run({"tool": call.get("name"), "args": call.get("arguments")})
+            if note.startswith("invalid call:"):
+                return failed("agent")
+            if work.down:
+                return work.result()
             content = json.dumps({"records": allowed, "note": note}, sort_keys=True)
             messages.append({"role": "tool", "tool_call_id": call["id"], "name": call.get("name"), "content": content})
-    return work.result([])
+    work.log.error("%s model exceeded the turn limit", work.id)
+    return failed()
 
 
 # ---- the run -----------------------------------------------------------------------------------------------
@@ -285,7 +353,7 @@ def run_day(out_dir, config_path=None, requests=None, proposals=None):
     for request in requests:
         clock.set_at_least(request["at"])
         metrics.begin_request(request["request_id"])
-        log.info("%s request from %s: %s", request["request_id"], request["requester"], request["text"])
+        log.info("%s request received (text_length=%d)", request["request_id"], len(request["text"]))
         work, down = None, []
         try:
             person = requester(request, config, tools, log)
@@ -302,7 +370,13 @@ def run_day(out_dir, config_path=None, requests=None, proposals=None):
             result = finish(request["request_id"], "refused", [], "Refused: this agent may not serve the requester.")
         if person is not None:
             work = Request(request, person, config, tools, log)
-            result = run_with_model(work, request, config, driver) if driver else run_scripted(work, proposals)
+            try:
+                result = run_with_model(work, request, config, driver) if driver else run_scripted(work, proposals)
+            except Exception as error:
+                source = "model" if driver else "agent"
+                work.down.append(source)
+                log.error("%s request execution failed: %s", request["request_id"], type(error).__name__)
+                result = work.result()
         log.info("%s done status=%s records=%s", result["request_id"], result["status"], ",".join(result["record_ids"]))
         day.append({"request": request, "result": result, "unavailable": sorted(set(work.down)) if work else down,
                     "denied": work.denied if work else 0, "seconds": clock.now() - env.seconds(request["at"])})

@@ -1,0 +1,47 @@
+{
+  "alerts": [
+    {
+      "message": "One or more requests ended with this source unavailable.",
+      "severity": "page",
+      "system": "docstore"
+    },
+    {
+      "message": "Some calls failed but recovered within the retry budget.",
+      "severity": "warn",
+      "system": "crm"
+    }
+  ],
+  "launch_gate": {
+    "max_calls_per_request": 12,
+    "met": true,
+    "p95_seconds": 64
+  },
+  "requests": {
+    "answered": 9,
+    "refused": 4,
+    "source_unavailable": 1
+  },
+  "systems": {
+    "crm": {
+      "calls": 25,
+      "failed_calls": 1,
+      "retries": 1
+    },
+    "directory": {
+      "calls": 10,
+      "failed_calls": 0,
+      "retries": 0
+    },
+    "docstore": {
+      "calls": 10,
+      "failed_calls": 5,
+      "retries": 4
+    }
+  },
+  "unavailable": [
+    {
+      "request_id": "R11",
+      "system": "docstore"
+    }
+  ]
+}

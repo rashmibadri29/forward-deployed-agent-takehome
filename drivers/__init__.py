@@ -35,16 +35,21 @@ examples use to read the final object out of a model's text.
 import json
 
 
+class DriverError(RuntimeError):
+    """A provider or driver reply could not be used by the runtime."""
+
+
 def parse_final(text):
-    """The final object found in a model's text, or the text itself if there is none. What to do with a reply
-    that is not in the agreed form is the agent loop's decision, not this helper's."""
+    """Find a JSON object in model text; the runtime still validates its complete schema and facts."""
     text = str(text or "")
-    start, end = text.find("{"), text.rfind("}")
-    if start >= 0 and end > start:
+    decoder = json.JSONDecoder()
+    for start, character in enumerate(text):
+        if character != "{":
+            continue
         try:
-            found = json.loads(text[start:end + 1])
-            if isinstance(found, dict):
-                return found
+            found, _end = decoder.raw_decode(text[start:])
         except ValueError:
-            pass
+            continue
+        if isinstance(found, dict):
+            return found
     return text

@@ -1,0 +1,107 @@
+{
+  "alerts": [
+    {
+      "message": "One or more requests ended with this source unavailable.",
+      "severity": "page",
+      "system": "docstore"
+    },
+    {
+      "message": "One or more requests ended with this source unavailable.",
+      "severity": "page",
+      "system": "model"
+    }
+  ],
+  "launch_gate": {
+    "max_calls_per_request": 8,
+    "met": true,
+    "p95_seconds": 22
+  },
+  "requests": {
+    "answered": 2,
+    "refused": 2,
+    "source_unavailable": 16
+  },
+  "systems": {
+    "crm": {
+      "calls": 71,
+      "failed_calls": 0,
+      "retries": 0
+    },
+    "directory": {
+      "calls": 6,
+      "failed_calls": 0,
+      "retries": 0
+    },
+    "docstore": {
+      "calls": 23,
+      "failed_calls": 6,
+      "retries": 5
+    }
+  },
+  "unavailable": [
+    {
+      "request_id": "F01",
+      "system": "model"
+    },
+    {
+      "request_id": "F02",
+      "system": "model"
+    },
+    {
+      "request_id": "F03",
+      "system": "model"
+    },
+    {
+      "request_id": "F04",
+      "system": "model"
+    },
+    {
+      "request_id": "F05",
+      "system": "model"
+    },
+    {
+      "request_id": "F06",
+      "system": "model"
+    },
+    {
+      "request_id": "F08",
+      "system": "model"
+    },
+    {
+      "request_id": "F09",
+      "system": "model"
+    },
+    {
+      "request_id": "F11",
+      "system": "model"
+    },
+    {
+      "request_id": "F12",
+      "system": "model"
+    },
+    {
+      "request_id": "F13",
+      "system": "model"
+    },
+    {
+      "request_id": "F14",
+      "system": "model"
+    },
+    {
+      "request_id": "F15",
+      "system": "model"
+    },
+    {
+      "request_id": "F16",
+      "system": "model"
+    },
+    {
+      "request_id": "F17",
+      "system": "model"
+    },
+    {
+      "request_id": "F18",
+      "system": "docstore"
+    }
+  ]
+}

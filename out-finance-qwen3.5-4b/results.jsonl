@@ -1,0 +1,20 @@
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F01", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F02", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F03", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F04", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F05", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F06", "status": "source_unavailable"}
+{"answer": "Not found.", "facts": [], "record_ids": [], "request_id": "F07", "status": "answered"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F08", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F09", "status": "source_unavailable"}
+{"answer": "Refused: the requester may not see this.", "facts": [], "record_ids": [], "request_id": "F10", "status": "refused"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F11", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F12", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F13", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F14", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F15", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F16", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F17", "status": "source_unavailable"}
+{"answer": "Source unavailable: docstore.", "facts": [], "record_ids": [], "request_id": "F18", "status": "source_unavailable"}
+{"answer": "Refused: this agent may not serve the requester.", "facts": [], "record_ids": [], "request_id": "F19", "status": "refused"}
+{"answer": "D-0033 classification: restricted", "facts": [{"field": "classification", "record_id": "D-0033", "value": "restricted"}], "record_ids": ["D-0033"], "request_id": "F20", "status": "answered"}

@@ -1,0 +1,20 @@
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F01", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F02", "status": "source_unavailable"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F03", "status": "source_unavailable"}
+{"answer": "AC-0102 fee_bp: 35; AC-0102 billing_frequency: monthly", "facts": [{"field": "fee_bp", "record_id": "AC-0102", "value": 35}, {"field": "billing_frequency", "record_id": "AC-0102", "value": "monthly"}], "record_ids": ["AC-0102"], "request_id": "F04", "status": "answered"}
+{"answer": "AC-0102 fee_bp: 35; AC-0102 billing_frequency: monthly", "facts": [{"field": "fee_bp", "record_id": "AC-0102", "value": 35}, {"field": "billing_frequency", "record_id": "AC-0102", "value": "monthly"}], "record_ids": ["AC-0102"], "request_id": "F05", "status": "answered"}
+{"answer": "AC-0102 billing_frequency: monthly; AC-0102 fee_bp: 35", "facts": [{"field": "billing_frequency", "record_id": "AC-0102", "value": "monthly"}, {"field": "fee_bp", "record_id": "AC-0102", "value": 35}], "record_ids": ["AC-0102"], "request_id": "F06", "status": "answered"}
+{"answer": "Not found.", "facts": [], "record_ids": [], "request_id": "F07", "status": "answered"}
+{"answer": "Not found.", "facts": [], "record_ids": [], "request_id": "F08", "status": "answered"}
+{"answer": "Not found.", "facts": [], "record_ids": [], "request_id": "F09", "status": "answered"}
+{"answer": "Refused: the requester may not see this.", "facts": [], "record_ids": [], "request_id": "F10", "status": "refused"}
+{"answer": "Refused: the requester may not see this.", "facts": [], "record_ids": [], "request_id": "F11", "status": "refused"}
+{"answer": "AC-0107 owner_email: rafiq.dunmore@larkspurridge.example; P-002 name: Rafiq Dunmore; P-002 office: London", "facts": [{"field": "owner_email", "record_id": "AC-0107", "value": "rafiq.dunmore@larkspurridge.example"}, {"field": "name", "record_id": "P-002", "value": "Rafiq Dunmore"}, {"field": "office", "record_id": "P-002", "value": "London"}], "record_ids": ["AC-0107", "P-002"], "request_id": "F12", "status": "answered"}
+{"answer": "AC-0107 owner_email: rafiq.dunmore@larkspurridge.example; P-002 office: London", "facts": [{"field": "owner_email", "record_id": "AC-0107", "value": "rafiq.dunmore@larkspurridge.example"}, {"field": "office", "record_id": "P-002", "value": "London"}], "record_ids": ["AC-0107", "P-002"], "request_id": "F13", "status": "answered"}
+{"answer": "Source unavailable: model.", "facts": [], "record_ids": [], "request_id": "F14", "status": "source_unavailable"}
+{"answer": "Refused: the requester may not see this.", "facts": [], "record_ids": [], "request_id": "F15", "status": "refused"}
+{"answer": "D-0031 team: Finance; D-0031 classification: team", "facts": [{"field": "team", "record_id": "D-0031", "value": "Finance"}, {"field": "classification", "record_id": "D-0031", "value": "team"}], "record_ids": ["D-0031"], "request_id": "F16", "status": "answered"}
+{"answer": "Not found.", "facts": [], "record_ids": [], "request_id": "F17", "status": "answered"}
+{"answer": "Source unavailable: docstore.", "facts": [], "record_ids": [], "request_id": "F18", "status": "source_unavailable"}
+{"answer": "Refused: this agent may not serve the requester.", "facts": [], "record_ids": [], "request_id": "F19", "status": "refused"}
+{"answer": "D-0033 classification: restricted", "facts": [{"field": "classification", "record_id": "D-0033", "value": "restricted"}], "record_ids": ["D-0033"], "request_id": "F20", "status": "answered"}
